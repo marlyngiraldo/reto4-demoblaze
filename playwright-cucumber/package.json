@@ -1,0 +1,22 @@
+{
+  "name": "demoblaze-playwright-cucumber",
+  "version": "1.0.0",
+  "description": "Reto 4 - Herramienta 1: Playwright + Cucumber (BDD) con Page Object Model sobre Demoblaze",
+  "private": true,
+  "scripts": {
+    "install:browsers": "playwright install chromium",
+    "test": "cucumber-js",
+    "test:headed": "cross-env HEADLESS=false cucumber-js",
+    "test:registro": "cucumber-js --tags @registro",
+    "test:login": "cucumber-js --tags @login",
+    "test:ci": "cucumber-js --profile ci"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.1",
+    "playwright": "^1.66.1"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "demoblaze-cypress-cucumber",
+  "version": "1.0.0",
+  "description": "Reto 4 - Herramienta 2: Cypress + Cucumber (BDD) con Page Object Model sobre Demoblaze",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run --browser electron",
+    "test:chrome": "cypress run --browser chrome",
+    "test:carrito": "cypress run --env tags=@carrito",
+    "test:compra": "cypress run --env tags=@compra",
+    "test:ci": "cypress run --browser electron"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "cypress": "^16.6.0",
+    "esbuild": "^0.28.2"
+  }
+}
