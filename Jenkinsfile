@@ -10,8 +10,10 @@
 //   - HTML Publisher Plugin
 // =============================================================================
 
-def run(String cmd) {
-    if (isUnix()) { sh cmd } else { bat cmd }
+// Ejecuta un comando con sh (Linux/macOS) o bat (Windows).
+// Se llama 'ejecutar' para no chocar con pasos internos de Jenkins.
+def ejecutar(String comando) {
+    if (isUnix()) { sh comando } else { bat comando }
 }
 
 pipeline {
@@ -53,11 +55,13 @@ pipeline {
         stage('Playwright - Registro y Login') {
             steps {
                 dir('playwright-cucumber') {
-                    run 'npm ci'
-                    run 'npx playwright install chromium'
+                    script {
+                        ejecutar('npm ci')
+                        ejecutar('npx playwright install chromium')
+                    }
                     // catchError: si falla, marca el stage en rojo pero deja correr el stage de Cypress
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-                        run 'npm run test:ci'
+                        script { ejecutar('npm run test:ci') }
                     }
                 }
             }
@@ -84,10 +88,12 @@ pipeline {
         stage('Cypress - Carrito y Compra') {
             steps {
                 dir('cypress-cucumber') {
-                    run 'npm ci'
-                    run 'npx cypress verify'
+                    script {
+                        ejecutar('npm ci')
+                        ejecutar('npx cypress verify')
+                    }
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-                        run 'npm run test:ci'
+                        script { ejecutar('npm run test:ci') }
                     }
                 }
             }
